@@ -19,13 +19,13 @@ export const defaultProfile: ProfileData = {
   title: 'Desarrollador Web Full Stack',
   bio: 'Soy un desarrollador web apasionado por crear soluciones digitales que combinen funcionalidad impecable con un diseño visual atractivo. Estudiante de Ingeniería de Sistemas en la UNCP.',
   location: 'Huancayo, Perú',
-  email: 'juancarlos@email.com',
-  github: 'https://github.com/juancarlos',
-  linkedin: 'https://linkedin.com/in/juancarlos',
+  email: 'juancarloschmm@gmail.com',
+  github: 'https://github.com/devjuancarlos10',
+  linkedin: 'https://www.linkedin.com/in/devjuancarlos10/',
   avatarUrl: '',
-  resumeUrl: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
+  resumeUrl: '',
   university: 'UNCP',
   yearsExp: '3+',
-  projectsCount: '15+',
+  projectsCount: '25+',
   tagline: 'Creo experiencias digitales que combinan diseño elegante con código limpio y funcional.'
 };

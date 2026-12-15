@@ -1,5 +1,6 @@
 export const TEACHER_THEORY = 'SUASNABAR TERREL JAIME';
 export const TEACHER_PRACTICE = 'AGUILAR CORONACIÓN MIGUEL ELIAS';
+export const SYLLABUS_URL = '/uploads/Silabo_IS093A_DAW_2026-II.pdf';
 
 export interface WeekAssignment {
   title: string;
@@ -77,85 +78,14 @@ export interface AcademicWeek {
 }
 
 export function resolveWeekSpaces(week: AcademicWeek): AcademicWeek {
-  const defaultTheoryAssignments: WeekAssignment[] = [
-    {
-      title: `Tarea Asignada: Cuestionario Teórico y Análisis Semanal`,
-      status: 'Asignada',
-      type: 'asignada',
-      date: week.dateRange || `Semana ${week.id}`,
-      description: `Investigación formal y desarrollo de conceptos teóricos sobre ${week.title}.`,
-      pdfUrl: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
-      space: 'teoria',
-    },
-    {
-      title: `Tarea Enviada: Informe Monográfico y Resumen Crítico`,
-      status: 'Entregado',
-      type: 'enviada',
-      date: week.dateRange || `Semana ${week.id}`,
-      description: `Entrega formal del informe de teoría con fuentes bibliográficas y conclusiones.`,
-      githubUrl: `https://github.com/devjuancarlos10/daw-teoria-semana-${week.id < 10 ? '0' + week.id : week.id}`,
-      pdfUrl: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
-      space: 'teoria',
-    },
-  ];
-
-  const defaultPracticeAssignments: WeekAssignment[] = [
-    {
-      title: `Guía de Laboratorio Asignada: ${week.practicalLab?.title || week.title}`,
-      status: 'Asignada',
-      type: 'asignada',
-      date: week.dateRange || `Semana ${week.id}`,
-      description: `Requerimientos técnicos del laboratorio práctico, arquitectura de componentes y tests.`,
-      pdfUrl: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
-      space: 'practica',
-    },
-    {
-      title: `Tarea Enviada: Repositorio GitHub y Reporte de Laboratorio`,
-      status: 'Entregado',
-      type: 'enviada',
-      date: week.dateRange || `Semana ${week.id}`,
-      description: `Solución técnica con código fuente funcional versionado en GitHub y reporte PDF.`,
-      githubUrl: week.practicalLab?.githubUrl || `https://github.com/devjuancarlos10/daw-lab-semana-${week.id < 10 ? '0' + week.id : week.id}`,
-      pdfUrl: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
-      space: 'practica',
-    },
-  ];
-
+  // Sin datos de relleno: si una semana no registra tareas o recursos,
+  // la interfaz muestra el estado vacío en lugar de enlaces inventados.
+  const defaultTheoryAssignments: WeekAssignment[] = [];
+  const defaultPracticeAssignments: WeekAssignment[] = [];
   const defaultTheoryResources: WeekResource[] = [
-    {
-      title: `Sílabo Oficial DAW (IS093A)`,
-      type: 'PDF',
-      url: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
-      space: 'teoria',
-    },
-    {
-      title: `Diapositivas y Lectura: ${week.title}`,
-      type: 'Lectura',
-      url: 'https://developer.mozilla.org/es/',
-      space: 'teoria',
-    },
-    {
-      title: `Repositorio de Referencias Teóricas en GitHub`,
-      type: 'GitHub',
-      url: `https://github.com/devjuancarlos10/portafolio-web-uncp`,
-      space: 'teoria',
-    },
+    { title: 'Sílabo Oficial DAW (IS093A) 2026-II', type: 'PDF', url: SYLLABUS_URL, space: 'teoria' },
   ];
-
-  const defaultPracticeResources: WeekResource[] = [
-    {
-      title: `Repositorio Oficial de Práctica en GitHub`,
-      type: 'GitHub',
-      url: week.practicalLab?.githubUrl || `https://github.com/devjuancarlos10/daw-lab-semana-${week.id < 10 ? '0' + week.id : week.id}`,
-      space: 'practica',
-    },
-    {
-      title: `Guía Paso a Paso de Laboratorio (PDF)`,
-      type: 'PDF',
-      url: '/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf',
-      space: 'practica',
-    },
-  ];
+  const defaultPracticeResources: WeekResource[] = [];
 
   const rawAssignments = Array.isArray(week.assignments) ? week.assignments : [];
   const theoryAssignments = rawAssignments.filter(a => !a.space || a.space === 'teoria');
@@ -191,7 +121,7 @@ export function resolveWeekSpaces(week: AcademicWeek): AcademicWeek {
     labCodeSnippet: week.practicalLab?.codeSnippet,
     labCodeLanguage: week.practicalLab?.codeLanguage || 'typescript',
     labResults: week.practicalLab?.results || [],
-    labGithubUrl: week.practicalLab?.githubUrl || `https://github.com/devjuancarlos10/daw-lab-semana-${week.id < 10 ? '0' + week.id : week.id}`,
+    labGithubUrl: week.practicalLab?.githubUrl,
     assignments: practiceAssignments.length > 0 ? practiceAssignments : defaultPracticeAssignments,
     resources: practiceResources.length > 0 ? practiceResources : defaultPracticeResources,
     reflection: week.reflection,
@@ -231,36 +161,37 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       "Configurar un entorno de desarrollo profesional con Visual Studio Code, extensiones y atajos."
     ],
     "practicalLab": {
-      "title": "Laboratorio 01A: Configuración de VS Code y Servidor HTTP Nativo",
-      "description": "Configuración del espacio de trabajo en VS Code con extensiones recomendadas, atajos clave y levantamiento de un servidor HTTP nativo con Node.js.",
+      "title": "Laboratorio 01A: VS Code y Reto Semanal - Tarjeta de Presentación Web",
+      "description": "Configuración del espacio de trabajo en VS Code (interfaz, extensiones y atajos de teclado) y desarrollo del reto semanal: una tarjeta de presentación personal con HTML, CSS y JavaScript, versionada en GitHub.",
       "techStack": [
         "VS Code",
-        "Node.js",
-        "HTTP",
-        "Git"
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Git & GitHub"
       ],
-      "codeLanguage": "javascript",
+      "codeLanguage": "html",
       "results": [
-        "Configuración optimizada de VS Code con atajos y linter.",
-        "Servidor HTTP devolviendo payload JSON con cabeceras correctas."
+        "Entorno de VS Code configurado con extensiones y atajos de teclado.",
+        "Tarjeta de presentación personal publicada en un repositorio de GitHub."
       ],
-      "githubUrl": "https://github.com/devjuancarlos10/actividad01.git"
+      "githubUrl": "https://github.com/devjuancarlos10/portafolio-web-uncp.git"
     },
     "assignments": [
       {
         "date": "Semana 1",
         "type": "enviada",
         "space": "practica",
-        "title": "Reto semanal",
+        "title": "Reto Semanal: Tarjeta de Presentación Web",
         "pdfUrl": "/uploads/1791903701527_RETO_SEMANAL_-_CHAHUAYO_MARTINEZ_JUAN_CARLOS.pdf",
-        "status": "Asignada",
+        "status": "Entregado",
         "githubUrl": "https://github.com/devjuancarlos10/portafolio-web-uncp.git",
-        "description": "Requerimientos técnicos del laboratorio práctico, arquitectura de componentes y tests."
+        "description": "Tarjeta de presentación personal con HTML, CSS y JavaScript, e informe del reto semanal."
       }
     ],
     "resources": [
       {
-        "url": "/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
         "type": "PDF",
         "title": "Sílabo Oficial DAW IS093A"
       },
@@ -287,7 +218,7 @@ export const baseAcademicWeeks: AcademicWeek[] = [
     "id": 2,
     "unit": "Unidad I",
     "unitTitle": "Unidad I: Desarrollo Web Frontend",
-    "title": " HTML5, XML, CSS3, Flexbox/Grid, Diseño Responsivo y SEO",
+    "title": "HTML5, XML, CSS3, Flexbox/Grid, Diseño Responsivo y SEO",
     "subtitle": "Open Web Platform, Árbol DOM, SEO, Flexbox y Grid Layout",
     "summary": "Construcción de páginas con marcado HTML5 y XML bajo el estándar Open Web Platform. Análisis del árbol DOM, renderizado, ciclo de vida web y optimización SEO. Maquetación con CSS3 mediante Flexbox, Grid y diseño responsivo fluido.",
     "dateRange": "Semana 2",
@@ -307,29 +238,39 @@ export const baseAcademicWeeks: AcademicWeek[] = [
     "practicalLab": {
       "title": "CASO PRÁCTICO PARA DESARROLLAR SISTEMA DE GESTIÓN DE CITAS MÉDICAS - \"MEDISALUD\"",
       "description": "OBJETIVOS DE LA PRÁCTICA\n1. Aplicar técnicas de elicitación de requerimientos (entrevistas, talleres,\nobservación)\n2. Diferenciar entre requerimientos funcionales y no funcionales\n3. Construir una matriz de elicitación y catálogo de requerimientos\n4. Clasificar los requerimientos según su tipo y prioridad\n",
-      "techStack": [],
+      "techStack": [
+        "HTML5",
+        "CSS3",
+        "Flexbox",
+        "CSS Grid",
+        "Responsive Design"
+      ],
       "codeLanguage": "css",
       "results": [
-        "Estructura 100% semántica y validada.",
-        "Diseño fluido sin desbordamientos de 320px a 1920px."
-      ]
+        "Actividad 01: sitio multipágina con HTML5 semántico y hojas de estilo propias.",
+        "Actividad 02 (grupal): Galería de Proyectos Técnicos responsiva con Flexbox y Grid, con registro de depuración (DEBUG_LOG.md).",
+        "Matriz de elicitación y catálogo de requerimientos del caso MediSalud."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/actividad01.git"
     },
     "assignments": [
       {
         "grade": "",
-        "title": "Formen equipos de 3-4 estudiantes. Deben implementar una Galería de Proyectos Técnicos Responsiva",
+        "title": "Práctica Grupal: Galería de Proyectos Técnicos Responsiva",
         "pdfUrl": "/uploads/1791905547527_Guia_Practica_Semana_2_GRUPAL_.pdf",
         "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
         "githubUrl": "https://github.com/devjuancarlos10/CHAHUAYO-ZAIR-PRACTICA02.git"
       },
       {
-        "date": "Semana Actual",
-        "type": "asignada",
+        "date": "Semana 2",
+        "type": "enviada",
         "grade": "",
         "space": "practica",
-        "title": "CASO PRÁCTICO PARA DESARROLLAR SISTEMA DE GESTIÓN DE CITAS MÉDICAS - \"MEDISALUD\"",
+        "title": "Caso Práctico MediSalud: Elicitación de Requerimientos (Informe)",
         "pdfUrl": "/uploads/1791905826638_CHAHUAYO-MARTINEZ-JUAN-CARLOS-GUIA-PRACTICA-02.pdf",
-        "status": "Asignada",
+        "status": "Entregado",
         "githubUrl": ""
       }
     ],
@@ -337,7 +278,14 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       {
         "url": "/uploads/1791905668596_Guia_Practica_Semana_2_GRUPAL_.pdf",
         "type": "PDF",
-        "title": "GUÍA PRÁCTICA SEMANA 02"
+        "space": "practica",
+        "title": "Guía Práctica Grupal Semana 02"
+      },
+      {
+        "url": "https://github.com/devjuancarlos10/CHAHUAYO-ZAIR-PRACTICA02.git",
+        "type": "GitHub",
+        "space": "practica",
+        "title": "Repositorio: Galería de Proyectos Técnicos (grupal)"
       },
       {
         "url": "/uploads/1791905853730_Guia_practica_02.pdf",
@@ -391,24 +339,35 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       "codeSnippet": "<div class=\"max-w-7xl mx-auto px-4 py-8\"><h1 class=\"text-3xl font-bold text-slate-900\">Portal DAW</h1></div>",
       "codeLanguage": "html",
       "results": [
-        "Aprobación con nota sobresaliente en la Práctica Calificada 03.",
-        "Sitio web 100% responsivo con componentes interactivos."
+        "Sitio multipágina con Tailwind CSS (Práctica Calificada).",
+        "PowerFit Club: sitio de gimnasio con planes y rutinas desarrollado en grupo.",
+        "Sitio web responsivo con componentes interactivos de Bootstrap y Tailwind."
       ],
-      "githubUrl": "https://github.com/juancarlos/daw-lab-semana-03"
+      "githubUrl": "https://github.com/devjuancarlos10/PRACTICA02.git"
     },
     "assignments": [
       {
         "grade": "",
         "title": "Práctica Calificada 03: Sitio Web con CSS Avanzado",
         "pdfUrl": "/uploads/1791906575318_CHAHUAYO_MARTINEZ_JUAN_CARLOS_-_Guia_Practica_Semana_3.pdf",
-        "status": "Entregado"
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "githubUrl": "https://github.com/devjuancarlos10/PRACTICA02.git"
       }
     ],
     "resources": [
       {
         "url": "/uploads/1791906403668_Guia_Practica_Semana_3_GRUPAL.pdf",
         "type": "PDF",
-        "title": "GUÍA PRÁCTICA SEMANA 03"
+        "space": "practica",
+        "title": "Guía Práctica Grupal Semana 03"
+      },
+      {
+        "url": "https://github.com/devjuancarlos10/grupoX-semana3-gimnasio.git",
+        "type": "GitHub",
+        "space": "practica",
+        "title": "Repositorio grupal: PowerFit Club (gimnasio)"
       }
     ],
     "reflection": "Tailwind CSS permite prototipar interfaces únicas a gran velocidad sin salir del archivo HTML/JSX.",
@@ -546,7 +505,7 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       {
         "title": "Sílabo Oficial DAW (IS093A)",
         "type": "PDF",
-        "url": "/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
         "space": "teoria"
       }
     ],
@@ -615,7 +574,7 @@ export const baseAcademicWeeks: AcademicWeek[] = [
         "space": "teoria",
         "date": "Semana 5",
         "description": "Exposición teórica con el Dr. Jaime Suasnabar Terrel: ¿Qué se necesita para crear un proyecto React? Análisis y comandos de las 3 alternativas: Create React App, Vite y Next.js.",
-        "pdfUrl": "/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf"
+        "pdfUrl": "/uploads/Silabo_IS093A_DAW_2026-II.pdf"
       },
       {
         "title": "Guía Práctica Semana 05: Framework JS (React), CSR, JSX, Props & Children y Estilado",
@@ -665,7 +624,7 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       {
         "title": "Sílabo Oficial DAW (IS093A)",
         "type": "PDF",
-        "url": "/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
         "space": "teoria"
       },
       {
@@ -852,7 +811,7 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       {
         "title": "Sílabo Oficial DAW (IS093A)",
         "type": "PDF",
-        "url": "/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
         "space": "teoria"
       },
       {
@@ -1057,7 +1016,7 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       {
         "title": "Sílabo Oficial DAW (IS093A)",
         "type": "PDF",
-        "url": "/uploads/1791891357478_Silabo_-_IS093A_-_DESARROLLO_DE_APLICACIONES_WEB.pdf",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
         "space": "teoria"
       },
       {
@@ -1121,6 +1080,992 @@ export const baseAcademicWeeks: AcademicWeek[] = [
       "useCallback",
       "useRef",
       "Profiler"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 8,
+    "unit": "Unidad I",
+    "unitTitle": "Unidad I: Desarrollo Web Frontend",
+    "title": "Revisión de la Evaluación de Logro 01 y Primer Consolidado",
+    "subtitle": "Retroalimentación, reforzamiento y cierre de la Unidad I",
+    "summary": "Semana de revisión de la Evaluación de Logro 01 (evaluación parcial de la semana 7), retroalimentación de los laboratorios de la Unidad I y primer consolidado de la evaluación continua: PP1 = EL × 0.5 + PLP × 0.25 + TI × 0.25.",
+    "dateRange": "Semana 8",
+    "status": "completed",
+    "topics": [
+      "Revisión y retroalimentación de la Evaluación de Logro 01",
+      "Primer consolidado de la evaluación continua (PP1)",
+      "Reforzamiento de los contenidos de la Unidad I: HTML, CSS, JavaScript y React",
+      "Actualización del portafolio educativo con las evidencias de las semanas 1 a 7"
+    ],
+    "learningObjectives": [
+      "Identificar oportunidades de mejora a partir de la retroalimentación de la evaluación parcial.",
+      "Consolidar las evidencias de la Unidad I en el portafolio educativo."
+    ],
+    "practicalLab": {
+      "title": "Sin laboratorio: retroalimentación y consolidado",
+      "description": "Semana dedicada a la revisión de la Evaluación de Logro 01 y al primer consolidado de notas. No se asignó guía de laboratorio.",
+      "techStack": [],
+      "results": [
+        "Evidencias de la Unidad I organizadas en el portafolio educativo."
+      ]
+    },
+    "assignments": [],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      }
+    ],
+    "reflection": "Cerrar la Unidad I con retroalimentación permite llegar a la Unidad II, centrada en el backend, con la base de frontend afianzada.",
+    "tags": [
+      "Consolidado",
+      "Retroalimentación",
+      "Unidad I"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 9,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Tecnología Web Backend: Servidores, PHP y JSP",
+    "subtitle": "Arquitectura cliente-servidor, ciclo HTTP y despliegue en Laragon y Apache Tomcat",
+    "summary": "Inicio de la Unidad II. Arquitectura de aplicaciones web, servidores web, funcionamiento del server side y lenguajes backend. En la práctica se implementaron y desplegaron dos aplicaciones equivalentes en PHP (Laragon, puerto 80) y JSP (Apache Tomcat 10, puerto 8085), con validación, sanitización contra XSS, sesiones y una comparativa técnica entre ambas tecnologías.",
+    "dateRange": "Semana 9",
+    "status": "completed",
+    "topics": [
+      "Arquitectura de aplicaciones web y funcionamiento del server side",
+      "Servidores web: Apache HTTP Server (Laragon/XAMPP) y Apache Tomcat",
+      "Ciclo de solicitud-respuesta: Cliente → DNS → TCP/IP → HTTP → Servidor → Backend → Respuesta",
+      "Aplicaciones web con PHP: superglobales $_POST/$_GET, sesiones y htmlspecialchars",
+      "Aplicaciones web con JSP: request.getParameter(), session, EL/JSTL y Jakarta Servlet",
+      "Laboratorio 9: despliegue de aplicaciones web backend PHP y JSP"
+    ],
+    "learningObjectives": [
+      "Comprender la arquitectura cliente-servidor y el ciclo de vida de una petición HTTP.",
+      "Desplegar aplicaciones PHP y JSP en servidores locales sin conflictos de puertos.",
+      "Aplicar validación, sanitización y control de métodos HTTP en el servidor."
+    ],
+    "practicalLab": {
+      "title": "Laboratorio 09: Despliegue de aplicaciones backend en PHP y JSP",
+      "description": "Práctica individual: dos aplicaciones equivalentes del lado del servidor en PHP (Laragon) y JSP (Tomcat 10), con patrón Post-Redirect-Get (302), respuesta 405 con cabecera Allow y validación con filter_input(). Práctica grupal: Sistema de Registro de Contacto en PHP y JSP con almacenamiento en sesión, control de correos duplicados, respuestas 400/405 y matriz comparativa PHP frente a JSP.",
+      "techStack": [
+        "PHP 8",
+        "Laragon",
+        "JSP",
+        "Apache Tomcat 10",
+        "Jakarta Servlet",
+        "HTTP"
+      ],
+      "codeLanguage": "php",
+      "results": [
+        "Apache/PHP (puerto 80) y Tomcat (puerto 8085) operando en paralelo en la misma máquina.",
+        "Patrón Post-Redirect-Get con 302 Found para evitar el reenvío de formularios.",
+        "Respuestas 400 y 405 Method Not Allowed con cabecera Allow en los endpoints de procesamiento.",
+        "Prevención de XSS con htmlspecialchars() en PHP y escape de salida en JSP.",
+        "Matriz comparativa PHP frente a JSP: ciclo de vida, gestión de estado, despliegue y seguridad."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/proyecto-semama-9-practica-daw.git"
+    },
+    "assignments": [
+      {
+        "title": "Guía Práctica Semana 09: Tecnología Web Backend, PHP y JSP",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 9",
+        "description": "Implementar y desplegar aplicaciones del lado del servidor en PHP y JSP, validando el ciclo HTTP y la configuración de los entornos de ejecución.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_9.pdf"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 09: Sistema de Registro de Contacto",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 9",
+        "description": "Formulario en PHP y JSP con validación, sanitización, sesión, documentación del flujo HTTP y matriz comparativa.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_9_Grupal.pdf"
+      },
+      {
+        "title": "Laboratorio 09 (individual): Backend con PHP y JSP",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 9",
+        "description": "Informe de laboratorio en formato APA 7 con evidencias del despliegue en Laragon y Tomcat.",
+        "pdfUrl": "/uploads/Informe_Lab09_PHP_JSP.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/proyecto-semama-9-practica-daw.git"
+      },
+      {
+        "title": "Laboratorio 09 (grupal): Sistema de Registro de Contacto PHP y JSP",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 9",
+        "description": "Módulos php-app/ y jsp-app/, ciclo HTTP documentado, seguridad básica y comparativa técnica.",
+        "pdfUrl": "/uploads/Informe_Lab09_Grupal_Registro_Contacto.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/proyecto-semama-9-practica-daw-nro2.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de PHP",
+        "type": "Lectura",
+        "url": "https://www.php.net/docs.php",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de JSP (Jakarta Pages)",
+        "type": "Lectura",
+        "url": "https://jakarta.ee/specifications/pages/",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de Apache Tomcat",
+        "type": "Lectura",
+        "url": "https://tomcat.apache.org/tomcat-10.1-doc/index.html",
+        "space": "teoria"
+      },
+      {
+        "title": "Guía Práctica Semana 09",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_9.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 09",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_9_Grupal.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: proyecto-semama-9-practica-daw",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/proyecto-semama-9-practica-daw.git",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: proyecto-semama-9-practica-daw-nro2 (grupal)",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/proyecto-semama-9-practica-daw-nro2.git",
+        "space": "practica"
+      }
+    ],
+    "reflection": "Desplegar la misma aplicación en PHP y en JSP mostró en la práctica la diferencia entre un modelo sin estado por petición y un servidor multihilo que mantiene la sesión en memoria.",
+    "tags": [
+      "PHP",
+      "JSP",
+      "Tomcat",
+      "Laragon",
+      "HTTP",
+      "Backend"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 10,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Lenguaje Python y API REST con Node.js",
+    "subtitle": "Sintaxis, POO, excepciones y módulos en Python | Servidor Express con MySQL",
+    "summary": "Introducción a Python: sintaxis, tipos de datos, listas, tuplas, diccionarios, estructuras de control, funciones, clases, herencia múltiple, polimorfismo, encapsulamiento, excepciones y módulos. En la práctica grupal se construyó NexusStore Core CLI, un sistema de gestión de productos orientado a objetos; en la segunda guía se implementó una API RESTful con Node.js, Express y MySQL.",
+    "dateRange": "Semana 10",
+    "status": "completed",
+    "topics": [
+      "Introducción a Python: sintaxis, indentación, variables, cadenas y números",
+      "Listas, tuplas, diccionarios, condicionales y estructuras de control",
+      "Funciones imperativas y retorno de valores",
+      "POO: clases, atributos, constructores y destructores, encapsulamiento con @property",
+      "Herencia múltiple (Mixins), MRO y linealización C3, polimorfismo",
+      "Excepciones personalizadas (try/except/else/finally) y modularización en paquetes",
+      "API RESTful con Node.js, Express y MySQL (pool de conexiones y consultas preparadas)"
+    ],
+    "learningObjectives": [
+      "Modelar un dominio con clases, herencia y polimorfismo en Python.",
+      "Proteger el estado de los objetos con encapsulamiento y excepciones propias.",
+      "Diseñar endpoints REST conectados a una base de datos relacional."
+    ],
+    "practicalLab": {
+      "title": "Laboratorio 10: NexusStore Core CLI (Python) y API REST con Express + MySQL",
+      "description": "NexusStore Core CLI: catálogo de productos tecnológicos y libros con clase base Producto, clases derivadas Electronico y Libro, DescuentoMixin (herencia múltiple), validación en setters con @property, jerarquía de excepciones InventoryAppError y paquetes models/ y utils/. Guía 10-02: API RESTful MVC con Express y MySQL (mysql2/promise), consultas preparadas, colección de Postman y pruebas automatizadas.",
+      "techStack": [
+        "Python 3",
+        "POO",
+        "Mixins",
+        "PEP 8",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "Postman"
+      ],
+      "codeLanguage": "python",
+      "codeSnippet": "class Electronico(Producto, DescuentoMixin):\n    TASA_IGV: float = 0.18\n    DESCUENTO_ALTO_STOCK: float = 10.0  # 10% si stock > 50\n    UMBRAL_STOCK_DESCUENTO: int = 50\n\n    @override\n    def calcular_precio_final(self) -> float:\n        subtotal = self.precio_base\n        if self.stock > self.UMBRAL_STOCK_DESCUENTO:\n            subtotal = self.aplicar_descuento_porcentual(\n                subtotal, self.DESCUENTO_ALTO_STOCK)\n        return round(subtotal * (1.0 + self.TASA_IGV), 2)",
+      "results": [
+        "Jerarquía Producto → Electronico / Libro con DescuentoMixin y análisis del MRO.",
+        "Polimorfismo en calcular_precio_final() y __str__ uniforme por tipo de producto.",
+        "Validación en setters @property con excepciones ValidationError y NotFoundError.",
+        "Código organizado en paquetes según PEP 8 y principios SRP y OCP.",
+        "API REST de productos con Express, pool de conexiones MySQL y consultas preparadas."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/SEMANA-10---PRACTICA--DAW---01.git"
+    },
+    "assignments": [
+      {
+        "title": "Guía Práctica Grupal Semana 10: Sistema de Gestión de Productos (CLI)",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 10",
+        "description": "Arquitectura POO, encapsulamiento, polimorfismo, excepciones y modularización en Python.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_10_Grupal.pdf"
+      },
+      {
+        "title": "Práctica Grupal Semana 10: NexusStore Core CLI",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 10",
+        "description": "Informe técnico (Chahuayo – Vivanco) con diagrama UML, análisis de MRO y evidencias de ejecución.",
+        "pdfUrl": "/uploads/Informe_Semana10_NexusStore_CLI.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/SEMANA-10---PRACTICA--DAW---01.git"
+      },
+      {
+        "title": "Guía Práctica Semana 10-02: Servidor backend con Node.js, Express y MySQL",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 10",
+        "description": "Endpoints RESTful, pool de conexiones MySQL y pruebas con Postman.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_10_02.pdf"
+      },
+      {
+        "title": "Práctica Semana 10-02: API RESTful de productos (Express + MySQL)",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 10",
+        "description": "Arquitectura MVC, consultas preparadas, script de base de datos, colección de Postman y pruebas HTTP.",
+        "githubUrl": "https://github.com/devjuancarlos10/SEMANA-10---PRACTICA--DAW---02.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de Python",
+        "type": "Lectura",
+        "url": "https://docs.python.org/3/",
+        "space": "teoria"
+      },
+      {
+        "title": "PEP 8: guía de estilo de Python",
+        "type": "Lectura",
+        "url": "https://peps.python.org/pep-0008/",
+        "space": "teoria"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 10",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_10_Grupal.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Guía Práctica Semana 10-02",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_10_02.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: NexusStore Core CLI",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/SEMANA-10---PRACTICA--DAW---01.git",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: API REST Express + MySQL",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/SEMANA-10---PRACTICA--DAW---02.git",
+        "space": "practica"
+      }
+    ],
+    "reflection": "El encapsulamiento con @property y las excepciones propias impiden que los objetos lleguen a estados inválidos, la misma idea que luego aplica Django en sus modelos y formularios.",
+    "tags": [
+      "Python",
+      "POO",
+      "Mixins",
+      "Excepciones",
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 11,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Introducción a Django: URLs, Vistas, Plantillas y Modelos",
+    "subtitle": "Patrón MTV, vistas basadas en funciones y clases, herencia de plantillas y ORM",
+    "summary": "Introducción a Django: patrones MVC y MTV, creación de proyectos y aplicaciones, gestión de URLs, vistas basadas en funciones y en clases, plantillas con bloques, herencia, etiquetas y filtros, y modelos con su API de base de datos. Se desarrollaron dos catálogos de productos: Bodega Don Lucho (individual) y TechCatálogo (grupal).",
+    "dateRange": "Semana 11",
+    "status": "completed",
+    "topics": [
+      "Patrón de arquitectura MVC y MTV",
+      "Instalación, startproject / startapp y estructura de proyectos",
+      "Gestión de URLs con include(), app_name y nombres de ruta",
+      "Vistas basadas en funciones (FBV) y en clases (ListView, DetailView)",
+      "Plantillas: bloques, herencia, etiquetas y filtros",
+      "Modelos, tipos de campos, migraciones y QuerySets perezosos",
+      "Laboratorio 11: desarrollo de vistas, plantillas y modelos"
+    ],
+    "learningObjectives": [
+      "Estructurar un proyecto Django separando proyecto y aplicación según MTV.",
+      "Elegir entre FBV y CBV según la lógica de cada vista.",
+      "Consultar y filtrar datos con el ORM sin escribir SQL."
+    ],
+    "practicalLab": {
+      "title": "Laboratorio 11: Bodega Don Lucho y TechCatálogo con Django 5.2",
+      "description": "Bodega Don Lucho: catálogo de una bodega de Huancayo con FBV home(), ProductoListView paginado con filtro por categoría y búsqueda, ProductoDetailView con 404 automático y plantillas con herencia. TechCatálogo (grupal): catálogo de productos tecnológicos con ListView, filtros dinámicos encadenados, estado de stock en la plantilla y validación técnica con manage.py check.",
+      "techStack": [
+        "Python",
+        "Django 5.2",
+        "MTV",
+        "ORM",
+        "SQLite",
+        "Django Templates"
+      ],
+      "codeLanguage": "python",
+      "codeSnippet": "class ProductoListView(ListView):\n    model = Producto\n    template_name = 'productos/catalogo.html'\n    context_object_name = 'productos'\n    paginate_by = 8\n\n    def get_queryset(self):\n        categoria = self.request.GET.get('categoria', '')\n        texto = self.request.GET.get('q', '').strip()\n        return Producto.objects.por_categoria(categoria).buscar(texto)",
+      "results": [
+        "Separación proyecto/aplicación con rutas con nombre y enlaces generados con {% url %}.",
+        "FBV para la portada y CBV (ListView, DetailView) para listado paginado y detalle.",
+        "Herencia de plantillas con base.html y filtros incorporados (date, floatformat, pluralize).",
+        "Migraciones y QuerySets encadenados que se resuelven en una sola consulta SQL."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/django-bodega-semana11.git"
+    },
+    "assignments": [
+      {
+        "title": "Guía Práctica Grupal Semana 11: Catálogo de Productos Tecnológicos",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 11",
+        "description": "Arquitectura MTV, FBV + CBV, plantillas con herencia, modelo Producto y validación técnica.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_11_Grupal.pdf"
+      },
+      {
+        "title": "Práctica Semana 11: Bodega Don Lucho (Django MTV)",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 11",
+        "description": "Informe de laboratorio con la arquitectura MTV, vistas, plantillas y evidencias del ORM.",
+        "pdfUrl": "/uploads/Informe_Semana11_Bodega_Django.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/django-bodega-semana11.git"
+      },
+      {
+        "title": "Práctica Grupal Semana 11: TechCatálogo",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 11",
+        "description": "Informe en formato APA 7 del catálogo de productos tecnológicos con Django.",
+        "pdfUrl": "/uploads/Informe_Semana11_TechCatalogo.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/SEMANA-11---PRACTICA--DAW---02.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de Django",
+        "type": "Lectura",
+        "url": "https://docs.djangoproject.com/es/5.2/",
+        "space": "teoria"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 11",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_11_Grupal.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: Bodega Don Lucho",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/django-bodega-semana11.git",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: TechCatálogo (grupal)",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/SEMANA-11---PRACTICA--DAW---02.git",
+        "space": "practica"
+      }
+    ],
+    "reflection": "Django ubica cada responsabilidad en una pieza concreta (modelo, vista o plantilla), y las CBV resuelven con poco código los casos repetitivos como listar y paginar.",
+    "tags": [
+      "Django",
+      "MTV",
+      "CBV",
+      "ORM",
+      "Templates",
+      "Python"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 12,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Formularios, Django Admin, Middleware y Sesiones",
+    "subtitle": "Validación y sanitización, personalización del Admin, autenticación y autorización",
+    "summary": "Gestión de formularios con validación y sanitización, personalización de Django Admin (registro de modelos, campos calculados y formularios propios), middleware, sesiones, autenticación y autorización. Se desarrolló un Sistema de Biblioteca y, en grupo, tres casos: préstamo de equipos, consultas médicas y control de asistencia.",
+    "dateRange": "Semana 12",
+    "status": "completed",
+    "topics": [
+      "Creación de formularios, plantillas de formulario y validación con is_valid() y cleaned_data",
+      "Validación en tres niveles (campo, formulario y modelo) y sanitización de datos",
+      "Django Admin: registro, personalización, campos calculados y formularios personalizados",
+      "Middleware propio: auditoría y cabeceras de seguridad",
+      "Manejo de sesiones, cookies HttpOnly/Secure/SameSite y CSRF",
+      "Autenticación, autorización por permisos y roles",
+      "Laboratorio 12: desarrollo de un sistema web backend"
+    ],
+    "learningObjectives": [
+      "Validar y sanitizar en el servidor todos los datos que llegan a la base de datos.",
+      "Adaptar Django Admin sin saltarse las reglas de negocio.",
+      "Aplicar lógica transversal con middleware y controlar el acceso por roles y permisos."
+    ],
+    "practicalLab": {
+      "title": "Laboratorio 12: Sistema de Biblioteca y casos de préstamos, consultas médicas y asistencia",
+      "description": "Sistema de Biblioteca con formularios validados, roles y usuarios de prueba, Django Admin personalizado, middleware de auditoría y de cabeceras de seguridad (CSP, Permissions-Policy) y configuración verificada con check --deploy. En grupo: (1) gestión de préstamos de equipos, (2) gestión de consultas médicas y (3) control de asistencia con autorización jerárquica por área, timestamp en el servidor, validaciones cruzadas en clean() y auditoría con señales.",
+      "techStack": [
+        "Django 5.2",
+        "Django Forms",
+        "Django Admin",
+        "Middleware",
+        "Sesiones",
+        "Auth & Permisos"
+      ],
+      "codeLanguage": "python",
+      "codeSnippet": "class SecurityHeadersMiddleware:\n    \"\"\"Agrega cabeceras de seguridad que Django no añade por defecto.\"\"\"\n    CSP = (\"default-src 'self'; style-src 'self' 'unsafe-inline'; \"\n           \"img-src 'self' data:; script-src 'self'; \"\n           \"frame-ancestors 'none'; form-action 'self'\")\n\n    def __init__(self, get_response):\n        self.get_response = get_response\n\n    def __call__(self, request):\n        response = self.get_response(request)\n        response.setdefault('Content-Security-Policy', self.CSP)\n        response.setdefault('Permissions-Policy', 'geolocation=(), camera=(), microphone=()')\n        return response",
+      "results": [
+        "Validación en campo, formulario y modelo, con sanitización (strip_tags) antes de guardar.",
+        "Django Admin usando los mismos formularios del sitio para no saltarse las reglas de negocio.",
+        "Middleware de auditoría y de cabeceras de seguridad aplicado a todas las peticiones.",
+        "DEBUG y SECRET_KEY fuera del código; configuración revisada con check --deploy.",
+        "Tres casos grupales con autorización jerárquica, validaciones cruzadas y flujo de aprobación con trazabilidad."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/semana12-daw-practica.git"
+    },
+    "assignments": [
+      {
+        "title": "Guía Práctica Grupal Semana 12: Formularios, Admin, Middleware y Sesiones",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 12",
+        "description": "Desarrollo de los tres casos propuestos con formularios, Django Admin, middleware, sesiones, autenticación y autorización.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_12_Grupal.pdf"
+      },
+      {
+        "title": "Práctica Semana 12: Sistema de Biblioteca",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 12",
+        "description": "Informe de laboratorio en formato APA 7 con validación, Admin, middleware y seguridad por capas.",
+        "pdfUrl": "/uploads/Informe_Semana12_Biblioteca.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/semana12-daw-practica.git"
+      },
+      {
+        "title": "Práctica Grupal Semana 12: Casos 1, 2 y 3",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 12",
+        "description": "Préstamo de equipos, consultas médicas y control de asistencia en un único informe.",
+        "pdfUrl": "/uploads/Informe_Semana12_Casos_1_2_3.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/semana12-daw-practica-02.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Django: trabajar con formularios",
+        "type": "Lectura",
+        "url": "https://docs.djangoproject.com/es/5.2/topics/forms/",
+        "space": "teoria"
+      },
+      {
+        "title": "Django: el sitio de administración",
+        "type": "Lectura",
+        "url": "https://docs.djangoproject.com/es/5.2/ref/contrib/admin/",
+        "space": "teoria"
+      },
+      {
+        "title": "Django: middleware",
+        "type": "Lectura",
+        "url": "https://docs.djangoproject.com/es/5.2/topics/http/middleware/",
+        "space": "teoria"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 12",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_12_Grupal.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: Sistema de Biblioteca",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/semana12-daw-practica.git",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: Casos 1, 2 y 3 (grupal)",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/semana12-daw-practica-02.git",
+        "space": "practica"
+      }
+    ],
+    "reflection": "La seguridad se construye por capas: validación en el servidor, CSRF, cookies seguras, permisos y cabeceras HTTP; ninguna basta por sí sola.",
+    "tags": [
+      "Django",
+      "Forms",
+      "Admin",
+      "Middleware",
+      "Sesiones",
+      "Autorización"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 13,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Diseño de APIs RESTful con Django REST Framework",
+    "subtitle": "Serialización, ViewSets, routers, HATEOAS, paginación, filtrado, throttling, CORS y CSRF",
+    "summary": "Diseño de APIs RESTful: principios REST, APIs de hipermedios y HATEOAS, serialización de modelos, filtrado, paginación y límites de uso, routers, conjuntos de vistas, AJAX, CSRF y CORS. Se desarrolló Orbita, una API de gestión de proyectos y tareas con cliente SPA, y en grupo las APIs de Biblioteca Central UNCP y TecnoMarket Perú.",
+    "dateRange": "Semana 13",
+    "status": "completed",
+    "topics": [
+      "Introducción a REST, APIs de hipermedios y HATEOAS",
+      "Serialización de modelos: campos calculados, anidados e hipervinculados",
+      "ViewSets, routers y acciones personalizadas (@action)",
+      "Filtrado, búsqueda, ordenamiento y paginación",
+      "Límites de uso (throttling) por tipo de cliente y por acción (429)",
+      "AJAX, CORS con orígenes explícitos y protección CSRF",
+      "Documentación OpenAPI 3.0 con drf-spectacular (Swagger UI y ReDoc)",
+      "Laboratorio 13: desarrollo de un sistema web backend"
+    ],
+    "learningObjectives": [
+      "Diseñar una API REST navegable con HATEOAS que reduzca el acoplamiento con el cliente.",
+      "Configurar de forma centralizada autenticación, permisos, paginación, filtrado y throttling.",
+      "Habilitar clientes SPA con CORS sin debilitar la protección CSRF."
+    ],
+    "practicalLab": {
+      "title": "Laboratorio 13: Orbita (API + SPA) y APIs grupales Biblioteca UNCP y TecnoMarket",
+      "description": "Orbita: API RESTful para proyectos y tareas en equipo con DRF, serializadores hipervinculados y campo _links (HATEOAS), filtrado y paginación en base de datos, throttling diferenciado, CORS y CSRF, documentación OpenAPI y cliente web SPA en JavaScript puro. En grupo: un proyecto Django con dos casos (Biblioteca Central UNCP con 6 recursos y TecnoMarket Perú con 8), 18 acciones personalizadas, JWT y tokens con expiración, 52 tests con 94 % de cobertura y CI en GitHub Actions.",
+      "techStack": [
+        "Django REST Framework",
+        "drf-spectacular",
+        "OpenAPI 3.0",
+        "django-filter",
+        "CORS",
+        "JWT",
+        "GitHub Actions"
+      ],
+      "codeLanguage": "python",
+      "codeSnippet": "class TareaViewSet(viewsets.ModelViewSet):\n    serializer_class = TareaSerializer\n    permission_classes = [permissions.IsAuthenticatedOrReadOnly, EsPropietarioOSoloLectura]\n    filterset_class = TareaFilter\n    search_fields = ['titulo', 'descripcion', 'proyecto__nombre']\n    ordering_fields = ['created', 'prioridad', 'fecha_limite', 'titulo']\n    throttle_scope = None\n\n    def get_queryset(self):\n        return Tarea.objects.select_related('proyecto', 'creado_por')\n\n    def perform_create(self, serializer):\n        serializer.save(creado_por=self.request.user)",
+      "results": [
+        "Configuración centralizada en REST_FRAMEWORK: autenticación, permisos, paginación, filtrado y throttling.",
+        "Navegación HATEOAS: el cliente sigue los enlaces _links en lugar de construir URLs.",
+        "Filtrado y paginación en el motor de base de datos con select_related() y annotate().",
+        "Throttling diferenciado observable con respuestas 429.",
+        "Documentación OpenAPI en Swagger UI y ReDoc.",
+        "Grupal: 52 tests con 94 % de cobertura e integración continua en GitHub Actions."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/semana13-daw-practica-01.git"
+    },
+    "assignments": [
+      {
+        "title": "Guía Práctica Semana 13: APIs RESTful con DRF",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 13",
+        "description": "API RESTful con serialización, ViewSets, routers, paginación, filtrado, throttling, CORS/CSRF, HATEOAS y OpenAPI.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_13.pdf"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 13: dos casos de APIs RESTful",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 13",
+        "description": "Biblioteca Central UNCP y TecnoMarket Perú (e-commerce) con DRF.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_13_Grupal.pdf"
+      },
+      {
+        "title": "Práctica Semana 13: Orbita – API RESTful y cliente web",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 13",
+        "description": "Informe de laboratorio con evidencias de Swagger, throttling, CORS, CSRF, permisos y pruebas.",
+        "pdfUrl": "/uploads/Informe_Semana13_Orbita_DRF.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/semana13-daw-practica-01.git"
+      },
+      {
+        "title": "Práctica Grupal Semana 13: Biblioteca UNCP y TecnoMarket Perú",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 13",
+        "description": "Informe en formato APA 7 con 14 recursos, 52 tests (94 % de cobertura) y CI.",
+        "pdfUrl": "/uploads/Informe_Semana13_Grupal_DRF.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/semana13-daw-practica-02-grupal.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de Django REST Framework",
+        "type": "Lectura",
+        "url": "https://www.django-rest-framework.org/",
+        "space": "teoria"
+      },
+      {
+        "title": "drf-spectacular (OpenAPI 3)",
+        "type": "Lectura",
+        "url": "https://drf-spectacular.readthedocs.io/",
+        "space": "teoria"
+      },
+      {
+        "title": "Guía Práctica Semana 13",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_13.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 13",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_13_Grupal.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: Orbita",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/semana13-daw-practica-01.git",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: APIs grupales DRF",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/semana13-daw-practica-02-grupal.git",
+        "space": "practica"
+      }
+    ],
+    "reflection": "Una API bien diseñada traslada el trabajo pesado (filtrar, paginar, limitar) al servidor y a la base de datos, y deja al cliente solo seguir enlaces.",
+    "tags": [
+      "DRF",
+      "REST",
+      "HATEOAS",
+      "OpenAPI",
+      "Throttling",
+      "CORS"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 14,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Microservicios en Django con Docker y Kubernetes",
+    "subtitle": "Contenedores, comunicación entre servicios, seguridad, monitoreo y escalado",
+    "summary": "Introducción a los microservicios y configuración de la arquitectura: primer microservicio con Django, comunicación entre servicios, bases de datos por servicio, implementación con Docker y Kubernetes, protección, monitoreo y escalado. Se contenerizó product_service y, en grupo, se construyó un ecosistema Auth + Catálogo desplegado en Minikube.",
+    "dateRange": "Semana 14",
+    "status": "completed",
+    "topics": [
+      "Introducción a los microservicios y configuración de la arquitectura",
+      "Diseño y construcción del primer microservicio con Django",
+      "Comunicación entre microservicios: JWT, reintentos con backoff, timeouts y circuit breaker",
+      "Gestión de bases de datos en microservicios: una base PostgreSQL por servicio",
+      "Docker multi-stage sin privilegios y Docker Compose",
+      "Kubernetes: Deployment, Service, Ingress, ConfigMap, Secret, NetworkPolicy y PodDisruptionBudget",
+      "Monitoreo con /health/, readinessProbe y livenessProbe; escalado a 3 réplicas",
+      "Consumo del microservicio"
+    ],
+    "learningObjectives": [
+      "Contenerizar un servicio Django con imágenes pequeñas y seguras.",
+      "Comunicar servicios independientes de forma tolerante a fallos.",
+      "Desplegar, monitorear y escalar servicios en Kubernetes."
+    ],
+    "practicalLab": {
+      "title": "Laboratorio 14: product_service contenerizado y ecosistema Auth + Catálogo en Kubernetes",
+      "description": "Individual: microservicio product_service con imagen multi-stage python:3.11-slim (324 MB, 81 % menos que una imagen de una sola etapa), Gunicorn como PID 1, PostgreSQL 15 en Docker Compose y endpoint /health/ que responde 503 cuando cae la base de datos. Grupal: auth-service emite JWT y catalog-service lo valida; cliente inter-servicio con timeouts, reintentos con backoff, circuit breaker y propagación de X-Request-ID; despliegue en Minikube con probes, NetworkPolicies y escalado a tres réplicas.",
+      "techStack": [
+        "Django",
+        "Docker",
+        "Docker Compose",
+        "Kubernetes",
+        "Minikube",
+        "PostgreSQL",
+        "Gunicorn",
+        "JWT"
+      ],
+      "codeLanguage": "python",
+      "codeSnippet": "@never_cache\n@require_GET\ndef health(request):\n    start = time.perf_counter()\n    payload = {\"service\": \"product_service\", \"instance\": socket.gethostname()}\n    try:\n        with connection.cursor() as cursor:\n            cursor.execute(\"SELECT 1\")\n        latency_ms = round((time.perf_counter() - start) * 1000, 2)\n        payload.update(status=\"ok\", database={\"status\": \"up\", \"latency_ms\": latency_ms})\n        return JsonResponse(payload, status=200)\n    except DatabaseError:\n        payload.update(status=\"error\", database={\"status\": \"down\"})\n        return JsonResponse(payload, status=503)",
+      "results": [
+        "Imagen multi-stage de 324 MB ejecutada con usuario sin privilegios.",
+        "/health/ responde 503 con la base de datos detenida y 200 al recuperarse; alimenta el HEALTHCHECK.",
+        "Dos servicios con bases PostgreSQL separadas, sin código compartido.",
+        "El catálogo sigue operando ante la caída del servicio de autenticación gracias al circuit breaker.",
+        "Escalado a tres réplicas y actualización sin errores bajo tráfico constante en Minikube."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/semana14-daw-practica-01.git"
+    },
+    "assignments": [
+      {
+        "title": "Guía Práctica Grupal Semana 14: Ecosistema de Microservicios (Auth + Catálogo)",
+        "status": "Asignada",
+        "type": "asignada",
+        "space": "practica",
+        "date": "Semana 14",
+        "description": "Dos servicios Django aislados, Docker, Kubernetes, JWT, health checks, probes y escalado.",
+        "pdfUrl": "/uploads/Guia_Practica_Semana_14_Grupal.pdf"
+      },
+      {
+        "title": "Práctica Semana 14: product_service con Docker",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 14",
+        "description": "Informe de laboratorio con imagen multi-stage, Docker Compose, /health/ y escalado.",
+        "pdfUrl": "/uploads/Informe_Semana14_Product_Service_Docker.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/semana14-daw-practica-01.git"
+      },
+      {
+        "title": "Práctica Grupal Semana 14: Microservicios en Kubernetes",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 14",
+        "description": "Ecosistema Auth + Catálogo en Minikube con comunicación resiliente, seguridad y pruebas de escalado.",
+        "pdfUrl": "/uploads/Informe_Semana14_Microservicios_K8s.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/semana14-daw-practica-02.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de Docker",
+        "type": "Lectura",
+        "url": "https://docs.docker.com/",
+        "space": "teoria"
+      },
+      {
+        "title": "Documentación de Kubernetes",
+        "type": "Lectura",
+        "url": "https://kubernetes.io/es/docs/home/",
+        "space": "teoria"
+      },
+      {
+        "title": "Guía Práctica Grupal Semana 14",
+        "type": "PDF",
+        "url": "/uploads/Guia_Practica_Semana_14_Grupal.pdf",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: product_service",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/semana14-daw-practica-01.git",
+        "space": "practica"
+      },
+      {
+        "title": "Repositorio: ecosistema Auth + Catálogo (grupal)",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/semana14-daw-practica-02.git",
+        "space": "practica"
+      }
+    ],
+    "reflection": "La independencia que dan los microservicios obliga a diseñar para el fallo; sin timeouts, reintentos y circuit breaker, una arquitectura distribuida es menos fiable que un monolito.",
+    "tags": [
+      "Microservicios",
+      "Docker",
+      "Kubernetes",
+      "PostgreSQL",
+      "JWT",
+      "Escalado"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 15,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Proyecto Final y Evaluación de Logro 02",
+    "subtitle": "VetCard Huancayo: historia clínica veterinaria digital (CASO-15) e investigación con RSU",
+    "summary": "Exposición del proyecto de investigación y responsabilidad social universitaria y Evaluación de Logro 02. El trabajo final, VetCard Huancayo, digitaliza la historia clínica y el calendario de vacunas de la Clínica Veterinaria Suricat's (Huancayo), con API Django REST, alertas de refuerzos, agenda de veterinarios y cartilla digital pública para el propietario.",
+    "dateRange": "Semana 15",
+    "status": "completed",
+    "topics": [
+      "Exposición del proyecto de investigación y RSU",
+      "Evaluación de Logro 02: solución web del lado del servidor operativa",
+      "Caso de estudio: Clínica Veterinaria Suricat's (Huancayo)",
+      "API Django REST: mascotas, consultas con recetas anidadas, vacunas, alertas y agenda",
+      "Cartilla digital pública con código QR, receta imprimible y exportación CSV"
+    ],
+    "learningObjectives": [
+      "Desarrollar una solución web completa para una organización local a partir de sus requerimientos.",
+      "Integrar frontend y backend mediante una API REST documentada y probada.",
+      "Comunicar el impacto social de la solución en el marco de la RSU."
+    ],
+    "practicalLab": {
+      "title": "Trabajo Final: VetCard Huancayo – Historia Clínica Veterinaria Digital (CASO-15)",
+      "description": "Sistema web con API Django REST para fichas de mascotas, consultas, recetas, calendario de vacunas, alertas de refuerzos pendientes, agenda de veterinarios y cartilla digital para el propietario (acceso con código y DNI, sin login). Al aplicar una dosis se programa el refuerzo automáticamente. Interfaz sin alert/prompt/confirm del navegador, con modales propios, recordatorio por WhatsApp, QR por mascota, gráfico de peso y buscador global.",
+      "techStack": [
+        "Django 5.2",
+        "Django REST Framework",
+        "JavaScript",
+        "SQLite",
+        "segno (QR)"
+      ],
+      "codeLanguage": "python",
+      "codeSnippet": "def aplicar(self, fecha=None, lote=\"\", veterinario=None):\n    \"\"\"Marca la dosis como aplicada y programa el siguiente refuerzo, si corresponde.\"\"\"\n    if self.estado == self.Estado.APLICADA:\n        raise ValidationError(\"Esta dosis ya fue aplicada.\")\n    self.estado = self.Estado.APLICADA\n    self.fecha_aplicada = fecha or timezone.localdate()\n    self.save()\n    if self.vacuna.intervalo_refuerzo_dias:\n        return AplicacionVacuna.objects.create(\n            mascota=self.mascota, vacuna=self.vacuna, veterinario=self.veterinario,\n            fecha_programada=self.fecha_aplicada + timedelta(days=self.vacuna.intervalo_refuerzo_dias),\n            observaciones=\"Refuerzo generado automáticamente\")",
+      "results": [
+        "Historial integral por mascota: consultas, recetas, vacunas y desparasitaciones.",
+        "Generación automática del refuerzo al aplicar una vacuna y alertas de dosis vencidas y próximas.",
+        "Agenda diaria por veterinario y calendario de eventos.",
+        "Cartilla digital pública con código QR y receta imprimible.",
+        "Exportación de alertas a CSV y pruebas automatizadas de la app clinica."
+      ],
+      "githubUrl": "https://github.com/devjuancarlos10/practica-final-chahuayo-vivanco.git"
+    },
+    "assignments": [
+      {
+        "title": "Trabajo Final (CASO-15): VetCard Huancayo",
+        "status": "Entregado",
+        "type": "enviada",
+        "space": "practica",
+        "date": "Semana 15",
+        "description": "Informe final en formato APA 7 (Chahuayo Martinez – Vivanco Solano): caso de estudio, requerimientos, arquitectura, API, pruebas y resultados.",
+        "pdfUrl": "/uploads/Informe_Final_Caso15_VetCard.pdf",
+        "githubUrl": "https://github.com/devjuancarlos10/practica-final-chahuayo-vivanco.git"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      },
+      {
+        "title": "Repositorio: VetCard Huancayo",
+        "type": "GitHub",
+        "url": "https://github.com/devjuancarlos10/practica-final-chahuayo-vivanco.git",
+        "space": "practica"
+      },
+      {
+        "title": "Informe final VetCard (PDF)",
+        "type": "PDF",
+        "url": "/uploads/Informe_Final_Caso15_VetCard.pdf",
+        "space": "practica"
+      }
+    ],
+    "reflection": "El proyecto final reunió todo el curso: requerimientos de una organización real, modelos y reglas de negocio en Django, una API REST y una interfaz pensada para el personal de la clínica y para los propietarios.",
+    "tags": [
+      "ProyectoFinal",
+      "Django",
+      "DRF",
+      "RSU",
+      "Veterinaria",
+      "Huancayo"
+    ],
+    "theoryTeacher": "SUASNABAR TERREL JAIME",
+    "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"
+  },
+  {
+    "id": 16,
+    "unit": "Unidad II",
+    "unitTitle": "Unidad II: Desarrollo Web Fullstack",
+    "title": "Revisión de la Evaluación de Logro 02 y Segundo Consolidado",
+    "subtitle": "Retroalimentación final y cierre del curso",
+    "summary": "Revisión de la Evaluación de Logro 02, retroalimentación del proyecto final y segundo consolidado: PP2 = EL × 0.5 + PLP × 0.25 + TI × 0.25. Promedio final PF = (PP1 + PP2) / 2.",
+    "dateRange": "Semana 16",
+    "status": "in-progress",
+    "topics": [
+      "Revisión y retroalimentación de la Evaluación de Logro 02",
+      "Segundo consolidado de la evaluación continua (PP2)",
+      "Cálculo del promedio final: PF = (PP1 + PP2) / 2",
+      "Cierre del portafolio educativo"
+    ],
+    "learningObjectives": [
+      "Evaluar el logro de la capacidad de la Unidad II a partir de la retroalimentación recibida.",
+      "Completar el portafolio educativo con las evidencias de todo el semestre."
+    ],
+    "practicalLab": {
+      "title": "Sin laboratorio: retroalimentación y segundo consolidado",
+      "description": "Semana de cierre del curso. No se asignó guía de laboratorio.",
+      "techStack": [],
+      "results": []
+    },
+    "assignments": [],
+    "resources": [
+      {
+        "title": "Sílabo Oficial DAW (IS093A) 2026-II",
+        "type": "PDF",
+        "url": "/uploads/Silabo_IS093A_DAW_2026-II.pdf",
+        "space": "teoria"
+      }
+    ],
+    "reflection": "El semestre recorrió el camino completo de una aplicación web: del HTML y CSS a React, y de PHP y Django a microservicios en Kubernetes.",
+    "tags": [
+      "Consolidado",
+      "Cierre",
+      "Unidad II"
     ],
     "theoryTeacher": "SUASNABAR TERREL JAIME",
     "practiceTeacher": "AGUILAR CORONACIÓN MIGUEL ELIAS"

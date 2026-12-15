@@ -213,16 +213,16 @@ export default function Navbar() {
 
             <div className="nav-overlay__footer">
               <div className="nav-overlay__socials">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="nav-overlay__social-link">
+                <a href="https://github.com/devjuancarlos10" target="_blank" rel="noopener noreferrer" className="nav-overlay__social-link">
                   <Github size={15} /> GitHub
                 </a>
                 <span className="nav-overlay__social-sep">/</span>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="nav-overlay__social-link">
+                <a href="https://www.linkedin.com/in/devjuancarlos10/" target="_blank" rel="noopener noreferrer" className="nav-overlay__social-link">
                   <Linkedin size={15} /> LinkedIn
                 </a>
                 <span className="nav-overlay__social-sep">/</span>
-                <a href="mailto:juancarlos@email.com" className="nav-overlay__social-link">
-                  <Mail size={15} /> juancarlos@email.com
+                <a href="mailto:juancarloschmm@gmail.com" className="nav-overlay__social-link">
+                  <Mail size={15} /> juancarloschmm@gmail.com
                 </a>
               </div>
               <span className="nav-overlay__location">Huancayo, Perú — UNCP IS093A</span>

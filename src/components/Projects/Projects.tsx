@@ -5,6 +5,7 @@ import {
   Layers,
   Layout,
   Smartphone,
+  Server,
   Grid,
   Tag,
   Globe,
@@ -39,6 +40,7 @@ const categories = [
   { key: 'all', label: 'Todos', icon: <Grid size={13} /> },
   { key: 'fullstack', label: 'Full Stack', icon: <Layers size={13} /> },
   { key: 'frontend', label: 'Frontend', icon: <Layout size={13} /> },
+  { key: 'backend', label: 'Backend', icon: <Server size={13} /> },
   { key: 'mobile', label: 'Mobile', icon: <Smartphone size={13} /> },
 ];
 

@@ -133,7 +133,7 @@ export default function Contact() {
               custom={3}
             >
               <motion.a
-                href="mailto:juancarlos@email.com"
+                href="mailto:juancarloschmm@gmail.com"
                 className="contact__link"
                 id="contact-email"
                 whileHover={{ x: 8 }}
@@ -144,11 +144,11 @@ export default function Contact() {
                 </div>
                 <div className="contact__link-content">
                   <span className="contact__link-label">Email</span>
-                  <span className="contact__link-value">juancarlos@email.com</span>
+                  <span className="contact__link-value">juancarloschmm@gmail.com</span>
                 </div>
               </motion.a>
               <motion.a
-                href="https://github.com"
+                href="https://github.com/devjuancarlos10"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__link"
@@ -161,11 +161,11 @@ export default function Contact() {
                 </div>
                 <div className="contact__link-content">
                   <span className="contact__link-label">GitHub</span>
-                  <span className="contact__link-value">github.com/juancarlos</span>
+                  <span className="contact__link-value">github.com/devjuancarlos10</span>
                 </div>
               </motion.a>
               <motion.a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/devjuancarlos10/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__link"
@@ -178,7 +178,7 @@ export default function Contact() {
                 </div>
                 <div className="contact__link-content">
                   <span className="contact__link-label">LinkedIn</span>
-                  <span className="contact__link-value">linkedin.com/in/juancarlos</span>
+                  <span className="contact__link-value">linkedin.com/in/devjuancarlos10</span>
                 </div>
               </motion.a>
             </motion.div>
@@ -310,9 +310,9 @@ export default function Contact() {
             © 2026 Juan Carlos — Portafolio de Desarrollo de Aplicaciones Web (UNCP)
           </span>
           <div className="footer__links">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="footer__link">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer__link">LinkedIn</a>
-            <a href="mailto:juancarlos@email.com" className="footer__link">Email</a>
+            <a href="https://github.com/devjuancarlos10" target="_blank" rel="noopener noreferrer" className="footer__link">GitHub</a>
+            <a href="https://www.linkedin.com/in/devjuancarlos10/" target="_blank" rel="noopener noreferrer" className="footer__link">LinkedIn</a>
+            <a href="mailto:juancarloschmm@gmail.com" className="footer__link">Email</a>
           </div>
         </div>
       </footer>

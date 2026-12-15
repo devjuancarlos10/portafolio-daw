@@ -66,10 +66,10 @@ export const defaultProjects: Project[] = [
     ],
     "category": "frontend",
     "imageUrl": null,
-    "liveUrl": "https://github.com/devjuancarlos10/semana07-practica.git",
+    "liveUrl": null,
     "repoUrl": "https://github.com/devjuancarlos10/semana07-practica.git",
     "featured": true,
-    "order": 3,
+    "order": 11,
     "createdAt": "2026-10-17T22:37:00.000Z",
     "updatedAt": "2026-10-17T22:37:00.000Z"
   },
@@ -86,10 +86,10 @@ export const defaultProjects: Project[] = [
     ],
     "category": "frontend",
     "imageUrl": null,
-    "liveUrl": "https://github.com/devjuancarlos10/semana07-practica-02.git",
+    "liveUrl": null,
     "repoUrl": "https://github.com/devjuancarlos10/semana07-practica-02.git",
     "featured": true,
-    "order": 4,
+    "order": 8,
     "createdAt": "2026-10-17T22:37:00.000Z",
     "updatedAt": "2026-10-17T22:37:00.000Z"
   },
@@ -106,10 +106,10 @@ export const defaultProjects: Project[] = [
     ],
     "category": "frontend",
     "imageUrl": null,
-    "liveUrl": "https://github.com/devjuancarlos10/practica-semana6.git",
+    "liveUrl": null,
     "repoUrl": "https://github.com/devjuancarlos10/practica-semana6.git",
     "featured": true,
-    "order": 5,
+    "order": 9,
     "createdAt": "2026-10-17T22:16:00.000Z",
     "updatedAt": "2026-10-17T22:16:00.000Z"
   },
@@ -126,10 +126,10 @@ export const defaultProjects: Project[] = [
     ],
     "category": "frontend",
     "imageUrl": null,
-    "liveUrl": "https://github.com/devjuancarlos10/actividad05-daw.git",
+    "liveUrl": null,
     "repoUrl": "https://github.com/devjuancarlos10/actividad05-daw.git",
     "featured": true,
-    "order": 6,
+    "order": 10,
     "createdAt": "2026-10-17T21:44:00.000Z",
     "updatedAt": "2026-10-17T21:44:00.000Z"
   },
@@ -146,11 +146,88 @@ export const defaultProjects: Project[] = [
     ],
     "category": "frontend",
     "imageUrl": null,
-    "liveUrl": "https://github.com/devjuancarlos10/animaciones-inmobiliaria",
+    "liveUrl": null,
     "repoUrl": "https://github.com/devjuancarlos10/animaciones-inmobiliaria",
     "featured": true,
     "order": 7,
     "createdAt": "2026-10-17T21:23:00.000Z",
     "updatedAt": "2026-10-17T21:23:00.000Z"
+  },
+  {
+    "id": 8,
+    "title": "VetCard Huancayo - Historia Clínica Veterinaria",
+    "description": "Trabajo final (CASO-15) para la Clínica Veterinaria Suricat's: API Django REST con fichas de mascotas, consultas con recetas, calendario de vacunas con refuerzos automáticos, alertas, agenda de veterinarios y cartilla digital pública con QR.",
+    "tags": [
+      "Django 5.2",
+      "DRF",
+      "JavaScript",
+      "QR"
+    ],
+    "category": "fullstack",
+    "imageUrl": null,
+    "liveUrl": null,
+    "repoUrl": "https://github.com/devjuancarlos10/practica-final-chahuayo-vivanco.git",
+    "featured": true,
+    "order": 3,
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": 9,
+    "title": "Ecosistema de Microservicios Auth + Catálogo",
+    "description": "Dos microservicios Django con PostgreSQL por servicio, JWT, reintentos con backoff, circuit breaker y X-Request-ID. Imágenes Docker multi-stage sin privilegios y despliegue en Kubernetes (Minikube) con probes, NetworkPolicies y escalado a 3 réplicas.",
+    "tags": [
+      "Django",
+      "Docker",
+      "Kubernetes",
+      "PostgreSQL",
+      "JWT"
+    ],
+    "category": "backend",
+    "imageUrl": null,
+    "liveUrl": null,
+    "repoUrl": "https://github.com/devjuancarlos10/semana14-daw-practica-02.git",
+    "featured": true,
+    "order": 4,
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": 10,
+    "title": "Orbita - API RESTful de Proyectos y Tareas",
+    "description": "API con Django REST Framework y cliente SPA en JavaScript: HATEOAS con _links, filtrado y paginación en base de datos, throttling diferenciado, CORS/CSRF y documentación OpenAPI en Swagger UI y ReDoc.",
+    "tags": [
+      "DRF",
+      "OpenAPI",
+      "HATEOAS",
+      "JavaScript"
+    ],
+    "category": "fullstack",
+    "imageUrl": null,
+    "liveUrl": null,
+    "repoUrl": "https://github.com/devjuancarlos10/semana13-daw-practica-01.git",
+    "featured": true,
+    "order": 5,
+    "createdAt": "2026-11-25T00:00:00.000Z",
+    "updatedAt": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "id": 11,
+    "title": "APIs Biblioteca UNCP y TecnoMarket Perú",
+    "description": "Proyecto grupal con DRF: 14 recursos, 18 acciones personalizadas, JWT y tokens con expiración, permisos por rol, 52 tests con 94 % de cobertura e integración continua en GitHub Actions.",
+    "tags": [
+      "DRF",
+      "JWT",
+      "Tests 94 %",
+      "GitHub Actions"
+    ],
+    "category": "backend",
+    "imageUrl": null,
+    "liveUrl": null,
+    "repoUrl": "https://github.com/devjuancarlos10/semana13-daw-practica-02-grupal.git",
+    "featured": true,
+    "order": 6,
+    "createdAt": "2026-11-26T00:00:00.000Z",
+    "updatedAt": "2026-11-26T00:00:00.000Z"
   }
 ];

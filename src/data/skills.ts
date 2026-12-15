@@ -28,25 +28,15 @@ export const defaultFrontendSkills: Skill[] = [
 ];
 
 export const defaultBackendSkills: Skill[] = [
-  {
-    "name": "Node.js / Express",
-    "level": 85
-  },
-  {
-    "name": "PostgreSQL",
-    "level": 80
-  },
-  {
-    "name": "Prisma ORM",
-    "level": 75
-  },
-  {
-    "name": "REST APIs",
-    "level": 88
-  }
+  { "name": "Python / Django", "level": 85 },
+  { "name": "Django REST Framework", "level": 82 },
+  { "name": "Node.js / Express", "level": 75 },
+  { "name": "PHP / JSP", "level": 65 },
+  { "name": "PostgreSQL / MySQL", "level": 75 },
+  { "name": "Docker / Kubernetes", "level": 70 }
 ];
 
 export const defaultTools: string[] = [
-  'Git', 'Docker', 'Figma', 'VS Code', 'Postman',
-  'Linux', 'Vercel', 'AWS', 'Jest', 'GitHub Actions'
+  'Git', 'GitHub Actions', 'Docker', 'Kubernetes', 'VS Code', 'Postman',
+  'Swagger / OpenAPI', 'Laragon', 'Apache Tomcat', 'React DevTools'
 ];
